@@ -1,20 +1,35 @@
-//go:build !wasm
-
 package icons_test
 
 import (
 	"strings"
 	"testing"
 
+	"webtyp.com/icons/camera"
+	camerasvg "webtyp.com/icons/camera/buildassets"
+	"webtyp.com/icons/joystick"
+	joysticksvg "webtyp.com/icons/joystick/buildassets"
 	"webtyp.com/icons/laptop"
+	laptopsvg "webtyp.com/icons/laptop/buildassets"
 	"webtyp.com/icons/location"
+	locationsvg "webtyp.com/icons/location/buildassets"
 	"webtyp.com/icons/network"
+	networksvg "webtyp.com/icons/network/buildassets"
+	"webtyp.com/icons/paperclip"
+	paperclipsvg "webtyp.com/icons/paperclip/buildassets"
 	"webtyp.com/icons/pencil"
+	pencilsvg "webtyp.com/icons/pencil/buildassets"
 	"webtyp.com/icons/plus"
+	plussvg "webtyp.com/icons/plus/buildassets"
+	"webtyp.com/icons/printer"
+	printersvg "webtyp.com/icons/printer/buildassets"
 	"webtyp.com/icons/selectall"
+	selectallsvg "webtyp.com/icons/selectall/buildassets"
 	"webtyp.com/icons/terminal"
+	terminalsvg "webtyp.com/icons/terminal/buildassets"
 	"webtyp.com/icons/trash"
+	trashsvg "webtyp.com/icons/trash/buildassets"
 	"webtyp.com/icons/undo"
+	undosvg "webtyp.com/icons/undo/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -28,15 +43,19 @@ func TestConsumerBuildsSpriteAndMarkup(t *testing.T) {
 		id2 string // Ref.ID()
 		use string // Ref.Render(...) markup
 	}{
-		{"trash", trash.Def(), trash.Ref.ID(), trash.Ref.Render("m").String()},
-		{"pencil", pencil.Def(), pencil.Ref.ID(), pencil.Ref.Render("m").String()},
-		{"plus", plus.Def(), plus.Ref.ID(), plus.Ref.Render("m").String()},
-		{"undo", undo.Def(), undo.Ref.ID(), undo.Ref.Render("m").String()},
-		{"selectall", selectall.Def(), selectall.Ref.ID(), selectall.Ref.Render("m").String()},
-		{"laptop", laptop.Def(), laptop.Ref.ID(), laptop.Ref.Render("m").String()},
-		{"location", location.Def(), location.Ref.ID(), location.Ref.Render("m").String()},
-		{"network", network.Def(), network.Ref.ID(), network.Ref.Render("m").String()},
-		{"terminal", terminal.Def(), terminal.Ref.ID(), terminal.Ref.Render("m").String()},
+		{"trash", trashsvg.Def(), trash.Ref.ID(), trash.Ref.Render("m").String()},
+		{"pencil", pencilsvg.Def(), pencil.Ref.ID(), pencil.Ref.Render("m").String()},
+		{"plus", plussvg.Def(), plus.Ref.ID(), plus.Ref.Render("m").String()},
+		{"undo", undosvg.Def(), undo.Ref.ID(), undo.Ref.Render("m").String()},
+		{"selectall", selectallsvg.Def(), selectall.Ref.ID(), selectall.Ref.Render("m").String()},
+		{"laptop", laptopsvg.Def(), laptop.Ref.ID(), laptop.Ref.Render("m").String()},
+		{"location", locationsvg.Def(), location.Ref.ID(), location.Ref.Render("m").String()},
+		{"network", networksvg.Def(), network.Ref.ID(), network.Ref.Render("m").String()},
+		{"terminal", terminalsvg.Def(), terminal.Ref.ID(), terminal.Ref.Render("m").String()},
+		{"camera", camerasvg.Def(), camera.Ref.ID(), camera.Ref.Render("m").String()},
+		{"joystick", joysticksvg.Def(), joystick.Ref.ID(), joystick.Ref.Render("m").String()},
+		{"printer", printersvg.Def(), printer.Ref.ID(), printer.Ref.Render("m").String()},
+		{"paperclip", paperclipsvg.Def(), paperclip.Ref.ID(), paperclip.Ref.Render("m").String()},
 	}
 
 	defs := make([]sprite.Definition, len(glyphs))

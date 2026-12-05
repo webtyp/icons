@@ -1,7 +1,6 @@
 // Package database is the database glyph (a stack of disks) — a database, its tables, its schema diagram.
 //
-// Ref is WASM-safe (just the symbol id). Def() lives in svg.go behind
-// //go:build !wasm.
+// Ref is the symbol id the browser needs; the geometry, Def(), is in buildassets/svg.go and runs only while sitec builds.
 package database
 
 import "webtyp.com/svg"

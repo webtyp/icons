@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package pencil_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/pencil"
+	glyph "webtyp.com/icons/pencil/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -17,7 +16,7 @@ func TestRefIsPlainID(t *testing.T) {
 }
 
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(pencil.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="pencil"`) {
 		t.Errorf("sprite is missing the pencil symbol:\n%s", out)
 	}

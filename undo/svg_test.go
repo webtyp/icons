@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package undo_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/undo"
+	glyph "webtyp.com/icons/undo/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -17,7 +16,7 @@ func TestRefIsPlainID(t *testing.T) {
 }
 
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(undo.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="undo"`) {
 		t.Errorf("sprite is missing the undo symbol:\n%s", out)
 	}

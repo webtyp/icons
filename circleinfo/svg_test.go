@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package circleinfo_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/circleinfo"
+	glyph "webtyp.com/icons/circleinfo/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -20,7 +19,7 @@ func TestRefIsPlainID(t *testing.T) {
 // Consumer shape: a one-glyph sprite renders under the Ref's id, and every
 // path is currentColor so the use-site box drives the colour.
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(circleinfo.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="circleinfo"`) {
 		t.Errorf("sprite is missing the circleinfo symbol:\n%s", out)
 	}

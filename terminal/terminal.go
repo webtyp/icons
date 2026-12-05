@@ -1,7 +1,6 @@
 // Package terminal is the command-prompt glyph — developer tools: the API explorer, a console.
 //
-// Ref is WASM-safe (just the symbol id). Def() lives in svg.go behind
-// //go:build !wasm.
+// Ref is the symbol id the browser needs; the geometry, Def(), is in buildassets/svg.go and runs only while sitec builds.
 package terminal
 
 import "webtyp.com/svg"

@@ -2,61 +2,57 @@
 
 ## The split
 
-Every glyph package has exactly two source files (plus a test):
+Every glyph is two packages, separated by folder, never by a build tag:
 
-| File | Build tag | Exports | Reaches |
+| File | Package | Exports | Reaches |
 |---|---|---|---|
-| `<glyph>.go` | *(none)* | `const Ref = svg.Icon("<id>")` | WASM **and** backend |
-| `svg.go` | `//go:build !wasm` | `func Def() sprite.Definition` | backend / SSR only |
+| `<glyph>/<glyph>.go` | `<glyph>` | `const Ref = svg.Icon("<id>")` | browser **and** server |
+| `<glyph>/buildassets/svg.go` | `buildassets` | `func Def() sprite.Definition` | build time only (`sitec`) |
 
 `Ref` is a `webtyp.com/svg.Icon`, which is just a `string`. Rendering it
 (`Ref.Render(class)`) produces `<svg class=...><use href="#<id>"/></svg>` — no
-geometry, just a pointer to a symbol that SSR will have injected.
+geometry, just a pointer to a symbol that `sitec` will have injected.
 
 `Def()` returns a `webtyp.com/svg/sprite.Definition` (id + viewBox +
 `<path>` body). `sprite` serializes SVG through `webtyp/json` +
-`webtyp/model`, so it must never enter a WASM build. The `//go:build !wasm`
-tag on `svg.go` is what guarantees that: a component importing `trash` for
-`trash.Ref` in its render code does not compile `trash/svg.go` at all.
+`webtyp/model`, so it must never reach the browser. The folder guarantees it:
+only a sprite producer (a component's `buildassets/svg.go`) imports
+`<glyph>/buildassets`, and `sitec` refuses a page or edge build that reaches
+any `buildassets` package, naming the import chain (vanilla-extract's
+`.css.ts`: it runs at build time and nothing of it ships).
 
 ## The shared builder
 
-`webtyp.com/icons` (the root package, itself `//go:build !wasm`) holds
-one function:
+`webtyp.com/icons/buildassets` holds one function:
 
 ```go
 func Solid(ref svg.Icon, viewBox, d string) sprite.Definition
 ```
 
 It is `sprite.Define(ref, viewBox, sprite.Path(d))` — the call every glyph's
-`Def()` would otherwise repeat verbatim. It exists to keep the glyph-family
-convention (one closed path, `fill="currentColor"`, FontAwesome-style viewBox)
-in one place. Consumers never import root `icons`; only the glyph packages'
-`svg.go` files do.
+`Def()` would otherwise repeat verbatim. It keeps the glyph-family convention
+(one closed path, `fill="currentColor"`, FontAwesome-style viewBox) in one
+place. Consumers never import it; only the glyphs' `buildassets/svg.go` files do.
 
 ## How a consumer wires it
 
 ```mermaid
 flowchart TD
-    REF["glyph.Ref (untagged)"] --> RENDER["component Render() → &lt;use href='#id'&gt;"]
-    DEF["glyph.Def() (!wasm)"] --> ICONSVG["component IconSvg() → *sprite.Sprite"]
-    ICONSVG --> SSR["webtyp/ssr extracts the sprite"]
-    SSR --> PAGE["&lt;symbol&gt; injected once into &lt;body&gt;"]
+    REF["glyph.Ref"] --> RENDER["component Render() → &lt;use href='#id'&gt;"]
+    DEF["glyph/buildassets.Def()"] --> ICONSVG["component buildassets.IconSvg() → *sprite.Sprite"]
+    ICONSVG --> SITEC["sitec extracts the sprite at build time"]
+    SITEC --> PAGE["&lt;symbol&gt; injected once into &lt;body&gt;"]
     RENDER --> PAGE
 ```
 
-A component lists the glyphs it needs in its own `IconSvg()`; `ssr` collects
-every `Definition`, dedups by id (`assetmin.MergeAll`, first occurrence wins),
-and injects one `<symbol>` per id. Two components referencing `trash` yield one
-symbol in the page.
+1. The component's render code imports `<glyph>` and renders `Ref`.
+2. The component's `buildassets/svg.go` imports `<glyph>/buildassets` and lists the `Def()` of every glyph it renders.
+3. `sitec` collects every `Definition`, dedups by id (first occurrence wins) and injects one `<symbol>` per id: two components referencing `trash` yield one symbol in the page.
 
 ## The pre-publish check
 
-`svg/sprite` has no build tag of its own — it compiles for WASM too — so
-forgetting `//go:build !wasm` on a `svg.go` does not fail the build, it
-silently ships path data to the browser. The dependency-graph check is the only
-thing that catches it:
-
 ```bash
-GOOS=js GOARCH=wasm go list -deps ./... | grep webtyp/svg/sprite   # MUST be empty
+GOOS=js GOARCH=wasm go list -deps $(go list ./... | grep -v /buildassets) | grep webtyp/svg/sprite   # MUST be empty
 ```
+
+It fails only if a glyph's root package imports geometry.

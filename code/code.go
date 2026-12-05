@@ -1,7 +1,6 @@
 // Package code is the code-brackets glyph (</>) — an API, source code, the API explorer.
 //
-// Ref is WASM-safe (just the symbol id). Def() lives in svg.go behind
-// //go:build !wasm.
+// Ref is the symbol id the browser needs; the geometry, Def(), is in buildassets/svg.go and runs only while sitec builds.
 package code
 
 import "webtyp.com/svg"

@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package pushpin_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/pushpin"
+	glyph "webtyp.com/icons/pushpin/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -17,7 +16,7 @@ func TestRefIsPlainID(t *testing.T) {
 }
 
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(pushpin.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="pushpin"`) {
 		t.Errorf("sprite is missing the pushpin symbol:\n%s", out)
 	}

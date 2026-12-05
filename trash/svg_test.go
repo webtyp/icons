@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package trash_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/trash"
+	glyph "webtyp.com/icons/trash/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -23,7 +22,7 @@ func TestRefIsPlainID(t *testing.T) {
 // does, and render it. The symbol must land under the same id the Ref uses,
 // and be a currentColor path so the use-site box drives its colour.
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(trash.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="trash"`) {
 		t.Errorf("sprite is missing the trash symbol:\n%s", out)
 	}

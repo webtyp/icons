@@ -1,6 +1,6 @@
 // Package undo is the counter-clockwise arrow glyph — reverse the last move:
-// cancel, revert, back out of a mode. Ref is WASM-safe (just the symbol id).
-// Def() lives in svg.go behind //go:build !wasm.
+// cancel, revert, back out of a mode.
+// Ref is the symbol id the browser needs; the geometry, Def(), is in buildassets/svg.go and runs only while sitec builds.
 package undo
 
 import "webtyp.com/svg"

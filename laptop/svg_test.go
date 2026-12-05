@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package laptop_test
 
 import (
@@ -7,6 +5,7 @@ import (
 	"testing"
 
 	"webtyp.com/icons/laptop"
+	glyph "webtyp.com/icons/laptop/buildassets"
 	"webtyp.com/svg/sprite"
 )
 
@@ -23,7 +22,7 @@ func TestRefIsPlainID(t *testing.T) {
 // does, and render it. The symbol must land under the same id the Ref uses,
 // and be a currentColor path so the use-site box drives its colour.
 func TestDefRendersCurrentColorSymbol(t *testing.T) {
-	out := sprite.NewSprite(laptop.Def()).String()
+	out := sprite.NewSprite(glyph.Def()).String()
 	if !strings.Contains(out, `<symbol id="laptop"`) {
 		t.Errorf("sprite is missing the laptop symbol:\n%s", out)
 	}
