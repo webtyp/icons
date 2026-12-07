@@ -2,7 +2,7 @@ module webtyp.com/icons
 
 go 1.27.4
 
-require webtyp.com/svg v0.3.45
+require webtyp.com/svg v0.3.46
 
 require (
 	webtyp.com/buildassets v0.0.1 // indirect
