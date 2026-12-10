@@ -65,6 +65,9 @@ path itself is `fill="currentColor"`, so the box around it drives the colour
 | `icons/database` | stack of disks | a database: tables, schema diagram |
 | `icons/circleinfo` | circle with an "i" (outline) | help about a field or a module: the (i) that opens a text |
 | `icons/camera` | camera | take a photo |
+| `icons/shutter` | shutter | the round button that takes the photo in a live camera |
+| `icons/expand` | expand | full screen: what is shown fills the screen |
+| `icons/compress` | compress | exit full screen |
 | `icons/joystick` | joystick | a gamepad or the endoscope button is connected (status, not a button) |
 | `icons/printer` | printer | print a document |
 | `icons/paperclip` | paper clip | a record has attachments; the count rides beside it |

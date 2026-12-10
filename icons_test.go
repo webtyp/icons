@@ -6,6 +6,10 @@ import (
 
 	"webtyp.com/icons/camera"
 	camerasvg "webtyp.com/icons/camera/buildassets"
+	"webtyp.com/icons/compress"
+	compresssvg "webtyp.com/icons/compress/buildassets"
+	"webtyp.com/icons/expand"
+	expandsvg "webtyp.com/icons/expand/buildassets"
 	"webtyp.com/icons/joystick"
 	joysticksvg "webtyp.com/icons/joystick/buildassets"
 	"webtyp.com/icons/laptop"
@@ -24,6 +28,8 @@ import (
 	printersvg "webtyp.com/icons/printer/buildassets"
 	"webtyp.com/icons/selectall"
 	selectallsvg "webtyp.com/icons/selectall/buildassets"
+	"webtyp.com/icons/shutter"
+	shuttersvg "webtyp.com/icons/shutter/buildassets"
 	"webtyp.com/icons/terminal"
 	terminalsvg "webtyp.com/icons/terminal/buildassets"
 	"webtyp.com/icons/trash"
@@ -53,6 +59,9 @@ func TestConsumerBuildsSpriteAndMarkup(t *testing.T) {
 		{"network", networksvg.Def(), network.Ref.ID(), network.Ref.Render("m").String()},
 		{"terminal", terminalsvg.Def(), terminal.Ref.ID(), terminal.Ref.Render("m").String()},
 		{"camera", camerasvg.Def(), camera.Ref.ID(), camera.Ref.Render("m").String()},
+		{"shutter", shuttersvg.Def(), shutter.Ref.ID(), shutter.Ref.Render("m").String()},
+		{"expand", expandsvg.Def(), expand.Ref.ID(), expand.Ref.Render("m").String()},
+		{"compress", compresssvg.Def(), compress.Ref.ID(), compress.Ref.Render("m").String()},
 		{"joystick", joysticksvg.Def(), joystick.Ref.ID(), joystick.Ref.Render("m").String()},
 		{"printer", printersvg.Def(), printer.Ref.ID(), printer.Ref.Render("m").String()},
 		{"paperclip", paperclipsvg.Def(), paperclip.Ref.ID(), paperclip.Ref.Render("m").String()},
