@@ -11,6 +11,6 @@ require (
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fmt v1.0.3 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/model v0.2.33 // indirect
+	webtyp.com/model v0.2.34 // indirect
 	webtyp.com/time v0.6.8 // indirect
 )
