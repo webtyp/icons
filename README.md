@@ -54,6 +54,7 @@ path itself is `fill="currentColor"`, so the box around it drives the colour
 |---|---|---|
 | `icons/trash` | trash can | destructive: delete, remove, discard |
 | `icons/pencil` | pencil | edit: modify, rename, correct |
+| `icons/calendar` | calendar | dates: move a booking to another day, pick a day |
 | `icons/plus` | plus | additive: new, add, create |
 | `icons/undo` | counter-clockwise arrow | reverse: cancel, revert, back out |
 | `icons/selectall` | double check | select-all / deselect-all a list |
