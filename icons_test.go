@@ -6,6 +6,10 @@ import (
 
 	"webtyp.com/icons/camera"
 	camerasvg "webtyp.com/icons/camera/buildassets"
+	"webtyp.com/icons/check"
+	checksvg "webtyp.com/icons/check/buildassets"
+	"webtyp.com/icons/close"
+	closesvg "webtyp.com/icons/close/buildassets"
 	"webtyp.com/icons/compress"
 	compresssvg "webtyp.com/icons/compress/buildassets"
 	"webtyp.com/icons/expand"
@@ -50,6 +54,8 @@ func TestConsumerBuildsSpriteAndMarkup(t *testing.T) {
 		use string // Ref.Render(...) markup
 	}{
 		{"trash", trashsvg.Def(), trash.Ref.ID(), trash.Ref.Render("m").String()},
+		{"check", checksvg.Def(), check.Ref.ID(), check.Ref.Render("m").String()},
+		{"close", closesvg.Def(), close.Ref.ID(), close.Ref.Render("m").String()},
 		{"pencil", pencilsvg.Def(), pencil.Ref.ID(), pencil.Ref.Render("m").String()},
 		{"plus", plussvg.Def(), plus.Ref.ID(), plus.Ref.Render("m").String()},
 		{"undo", undosvg.Def(), undo.Ref.ID(), undo.Ref.Render("m").String()},

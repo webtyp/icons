@@ -53,6 +53,8 @@ path itself is `fill="currentColor"`, so the box around it drives the colour
 | Package | Glyph | Use |
 |---|---|---|
 | `icons/trash` | trash can | destructive: delete, remove, discard |
+| `icons/close` | cross | dismiss: close a message, panel or chip |
+| `icons/check` | check | confirm: save, accept |
 | `icons/pencil` | pencil | edit: modify, rename, correct |
 | `icons/calendar` | calendar | dates: move a booking to another day, pick a day |
 | `icons/plus` | plus | additive: new, add, create |
