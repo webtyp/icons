@@ -56,6 +56,7 @@ path itself is `fill="currentColor"`, so the box around it drives the colour
 | `icons/close` | cross | dismiss: close a message, panel or chip |
 | `icons/check` | check | confirm: save, accept |
 | `icons/pencil` | pencil | edit: modify, rename, correct |
+| `icons/note` | text lines | a remark or observation written about a record (not an edit) |
 | `icons/calendar` | calendar | dates: move a booking to another day, pick a day |
 | `icons/plus` | plus | additive: new, add, create |
 | `icons/undo` | counter-clockwise arrow | reverse: cancel, revert, back out |
