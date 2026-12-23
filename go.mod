@@ -13,6 +13,6 @@ require (
 	webtyp.com/fmt v1.0.3 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/model v0.2.36 // indirect
+	webtyp.com/model v0.2.38 // indirect
 	webtyp.com/time v0.6.9 // indirect
 )
