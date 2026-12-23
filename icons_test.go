@@ -14,6 +14,8 @@ import (
 	compresssvg "webtyp.com/icons/compress/buildassets"
 	"webtyp.com/icons/expand"
 	expandsvg "webtyp.com/icons/expand/buildassets"
+	"webtyp.com/icons/globe"
+	globesvg "webtyp.com/icons/globe/buildassets"
 	"webtyp.com/icons/joystick"
 	joysticksvg "webtyp.com/icons/joystick/buildassets"
 	"webtyp.com/icons/laptop"
@@ -71,6 +73,7 @@ func TestConsumerBuildsSpriteAndMarkup(t *testing.T) {
 		{"joystick", joysticksvg.Def(), joystick.Ref.ID(), joystick.Ref.Render("m").String()},
 		{"printer", printersvg.Def(), printer.Ref.ID(), printer.Ref.Render("m").String()},
 		{"paperclip", paperclipsvg.Def(), paperclip.Ref.ID(), paperclip.Ref.Render("m").String()},
+		{"globe", globesvg.Def(), globe.Ref.ID(), globe.Ref.Render("m").String()},
 	}
 
 	defs := make([]sprite.Definition, len(glyphs))
