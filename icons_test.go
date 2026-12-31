@@ -22,6 +22,8 @@ import (
 	laptopsvg "webtyp.com/icons/laptop/buildassets"
 	"webtyp.com/icons/location"
 	locationsvg "webtyp.com/icons/location/buildassets"
+	"webtyp.com/icons/move"
+	movesvg "webtyp.com/icons/move/buildassets"
 	"webtyp.com/icons/network"
 	networksvg "webtyp.com/icons/network/buildassets"
 	"webtyp.com/icons/paperclip"
@@ -32,6 +34,8 @@ import (
 	plussvg "webtyp.com/icons/plus/buildassets"
 	"webtyp.com/icons/printer"
 	printersvg "webtyp.com/icons/printer/buildassets"
+	"webtyp.com/icons/repeat"
+	repeatsvg "webtyp.com/icons/repeat/buildassets"
 	"webtyp.com/icons/selectall"
 	selectallsvg "webtyp.com/icons/selectall/buildassets"
 	"webtyp.com/icons/shutter"
@@ -74,6 +78,8 @@ func TestConsumerBuildsSpriteAndMarkup(t *testing.T) {
 		{"printer", printersvg.Def(), printer.Ref.ID(), printer.Ref.Render("m").String()},
 		{"paperclip", paperclipsvg.Def(), paperclip.Ref.ID(), paperclip.Ref.Render("m").String()},
 		{"globe", globesvg.Def(), globe.Ref.ID(), globe.Ref.Render("m").String()},
+		{"move", movesvg.Def(), move.Ref.ID(), move.Ref.Render("m").String()},
+		{"repeat", repeatsvg.Def(), repeat.Ref.ID(), repeat.Ref.Render("m").String()},
 	}
 
 	defs := make([]sprite.Definition, len(glyphs))
